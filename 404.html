@@ -8,12 +8,21 @@
 <meta http-equiv="refresh" content="0;url=https://vestaagent.ir/"/>
 <script>
 (function () {
-  location.replace("https://vestaagent.ir" + location.pathname + location.search + location.hash);
+  var path = location.pathname || "/";
+  if (path === "/fa" || path === "/fa/") path = "/";
+  else if (path.indexOf("/fa/") === 0) path = path.slice(3);
+  else if (path === "/" || path === "") path = "/en/";
+  else {
+    var en = { "/download/":1, "/download":1, "/faq/":1, "/faq":1, "/features/":1, "/features":1, "/privacy/":1, "/privacy":1, "/screenshots/":1, "/screenshots":1, "/support/":1, "/support":1 };
+    if (en[path]) path = "/en" + (path.endsWith("/") ? path : path + "/");
+  }
+  if (path.charAt(0) !== "/") path = "/" + path;
+  location.replace("https://vestaagent.ir" + path + location.search + location.hash);
 })();
 </script>
 </head>
 <body>
-<p>Vesta Agent has moved to <a href="https://vestaagent.ir/">https://vestaagent.ir/</a>.</p>
+<p>Vesta Agent has moved to <a href="https://vestaagent.ir/en/">https://vestaagent.ir/en/</a>.</p>
 <p>وستا ایجنت به <a href="https://vestaagent.ir/">https://vestaagent.ir/</a> منتقل شده است.</p>
 </body>
 </html>
